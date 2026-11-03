@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>迷你世界 - 开发者社区</title>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --white: #ffffff;
+            --text-main: #333333;
+            --text-sub: #8B8B8B;
+            --theme-color: #E67E22;
+            --nav-bg: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); padding-bottom: 70px; }
+
+        /* 顶部导航 */
+        header { background-color: var(--nav-bg); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+        .title { font-size: 18px; font-weight: bold; }
+        .tabs { display: flex; justify-content: space-around; padding: 0 16px; border-bottom: 1px solid #eee; }
+        .tab { padding: 12px 0; font-size: 15px; color: var(--text-sub); position: relative; cursor: pointer; }
+        .tab.active { color: var(--theme-color); font-weight: bold; }
+        .tab-line { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 3px; background-color: var(--theme-color); border-radius: 2px; display: none; }
+        .tab.active .tab-line { display: block; }
+
+        /* 工具推荐区 */
+        .tools-section { background-color: var(--nav-bg); padding: 12px 16px; margin-bottom: 8px; }
+        .tools-container { display: flex; gap: 12px; }
+        .tool-card { min-width: 280px; background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%); border: 1px solid #eee; border-radius: 12px; padding: 12px; position: relative; }
+        .tool-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .tool-tag { font-size: 11px; color: #00b894; background-color: rgba(0, 184, 148, 0.1); padding: 2px 6px; border-radius: 4px; }
+        .download-btn { display: flex; align-items: center; background-color: var(--theme-color); color: #fff; text-decoration: none; font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: bold; z-index: 2; position: relative; }
+        .tool-body { display: flex; align-items: center; gap: 12px; }
+        .tool-icon { width: 48px; height: 48px; background-color: #fff; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 28px; }
+        .tool-info { flex: 1; }
+        .tool-name { font-size: 16px; margin-bottom: 4px; }
+        .tool-desc { font-size: 12px; color: var(--text-sub); line-height: 1.4; }
+        .tool-link-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; }
+
+        /* 真实底层日志框 */
+        #api-log-box { 
+            display: block; 
+            margin: 12px; 
+            padding: 12px; 
+            background: #1e1e1e; 
+            color: #00ff00; 
+            font-family: monospace; 
+            font-size: 12px; 
+            border-radius: 8px; 
+            max-height: 350px; 
+            overflow-y: auto; 
+            white-space: pre-wrap; 
+            word-break: break-all; 
+            text-align: left;
+        }
+        .log-head { color: #00bfff; font-weight: bold; margin-top: 10px; padding-bottom: 4px; border-bottom: 1px dashed #333; }
+        .log-err { color: #ff5555; }
+
+        /* 列表区 */
+        .list-container { padding: 12px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.04); display: flex; flex-direction: column; }
+        .card-cover { width: 100%; height: 160px; background-color: #EEEEEE; object-fit: cover; }
+        .card-content { padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .card-info { flex: 1; padding-right: 10px; }
+        .card-title { font-size: 15px; font-weight: bold; margin-bottom: 6px; }
+        .card-author { font-size: 12px; color: var(--text-sub); }
+        
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: var(--white); display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 100; }
+        .nav-item { font-size: 12px; color: var(--text-sub); display: flex; flex-direction: column; align-items: center; }
+        .nav-icon { font-size: 20px; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="title">迷你世界 - 开发者社区</div>
+        </div>
+        <div class="tabs">
+            <div class="tab active" data-tab="0">首页<div class="tab-line"></div></div>
+            <div class="tab" data-tab="1">技术博客<div class="tab-line"></div></div>
+            <div class="tab" data-tab="2">创意分享<div class="tab-line"></div></div>
+        </div>
+    </header>
+
+    <section class="tools-section">
+        <div class="tools-container">
+            <div class="tool-card">
+                <div class="tool-header">
+                    <span class="tool-tag">官方工具</span>
+                    <a href="https://www.baidu.com" target="_blank" class="download-btn">下载</a>
+                </div>
+                <div class="tool-body">
+                    <div class="tool-icon">🎒</div>
+                    <div class="tool-info">
+                        <h3 class="tool-name">创造背包</h3>
+                        <p class="tool-desc">一键查询全量物品图鉴与底层 ID。</p>
+                    </div>
+                </div>
+                <a href="https://hhgzs-hhbh.github.io/-/wiki/dj/" target="_blank" class="tool-link-overlay"></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底层日志展示区 -->
+    <div id="api-log-box"></div>
+
+    <main>
+        <div id="listContainer" class="list-container"></div>
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item"><div class="nav-icon">🏠</div><div>首页</div></div>
+        <div class="nav-item"><div class="nav-icon">🧩</div><div>功能</div></div>
+        <div class="nav-item"><div class="nav-icon">👤</div><div>我的</div></div>
+    </nav>
+
+    <script>
+        const API_URL = "https://dev-wiki.mini1.cn/new-api/special/list";
+        const listContainer = document.getElementById('listContainer');
+        const logBox = document.getElementById('api-log-box');
+        let currentTab = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initViews();
+            loadPage();
+        });
+
+        function initViews() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const index = parseInt(tab.dataset.tab, 10);
+                    if (currentTab === index) return;
+                    currentTab = index;
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    listContainer.innerHTML = '';
+                    loadPage();
+                });
+            });
+        }
+
+        function writeLog(title, content, isErr = false) {
+            const div = document.createElement('div');
+            if (isErr) div.className = 'log-err';
+            else if (title) {
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'log-head';
+                titleDiv.innerText = title;
+                logBox.appendChild(titleDiv);
+            }
+            if (content) {
+                const pre = document.createElement('pre');
+                pre.innerText = content;
+                logBox.appendChild(pre);
+            }
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        function loadPage() {
+            logBox.innerHTML = ''; 
+            
+            // 严格按照你抓到的真实负载：{"page":2,"pageSize":15,"sort":1,"articleType":1}
+            const payload = { 
+                page: 2, 
+                pageSize: 15, 
+                sort: 1, 
+                articleType: 1 
+            };
+            const payloadStr = JSON.stringify(payload);
+            
+            writeLog("=== 1. 请求发送阶段 ===");
+            writeLog(null, `【URL】: ${API_URL}\n【Method】: POST\n【Payload】: ${payloadStr}`);
+
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", API_URL, true);
+            xhr.withCredentials = true; // 对应你抓包里的 cookie 和 access-control-allow-credentials: true
+
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.setRequestHeader("Accept", "application/json, text/plain, */*");
+            xhr.setRequestHeader("lang", "0");
+            // 在 WebView/特定环境下，设置这些头是有效的
+            xhr.setRequestHeader("Origin", "https://dev-wiki.mini1.cn");
+            xhr.setRequestHeader("Referer", "https://dev-wiki.mini1.cn/special");
+            xhr.setRequestHeader("User-Agent", "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/91.0 Mobile Safari/537.36");
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 2) {
+                    writeLog("=== 2. 收到响应头 ===");
+                    let headers = `【HTTP Status】: ${xhr.status} ${xhr.statusText}\n`;
+                    headers += "【Response Headers】:\n" + (xhr.getAllResponseHeaders() || "无");
+                    writeLog(null, headers);
+                }
+                
+                if (xhr.readyState === 4) {
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        writeLog("=== 3. 请求成功，完整原始数据 ===");
+                        writeLog(null, xhr.responseText);
+                        
+                        try {
+                            const data = JSON.parse(xhr.responseText);
+                            if (data && data.data && data.data.list) {
+                                renderList(data.data.list);
+                            }
+                        } catch (e) {
+                            writeLog("解析异常", e.message, true);
+                        }
+                    } else {
+                        writeLog("=== 3. 请求失败 ===");
+                        writeLog(null, `状态码: ${xhr.status}\n服务器返回:\n${xhr.responseText || "空"}`, true);
+                    }
+                }
+            };
+
+            xhr.onerror = function() {
+                writeLog("=== 致命错误 (Status 0) ===");
+                writeLog(null, "请求被浏览器内核拦截（CORS 跨域失败）。\n注意：如果你在普通浏览器直接打开HTML，会报这个。只有在你那个能跑通的 App 或特定环境里，才能拿到真实 200 响应。", true);
+            };
+
+            xhr.send(payloadStr);
+        }
+
+        function renderList(items) {
+            listContainer.innerHTML = '';
+            items.forEach(item => {
+                let cover = (item.coverUrls && item.coverUrls.length > 0) ? item.coverUrls[0].url : '';
+                let author = (item.authorNick || "未知作者").replace(/\\n|\\r|\\/g, '');
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img class="card-cover" src="${cover || 'https://picsum.photos/400/200?grayscale'}" onerror="this.src='https://picsum.photos/400/200?grayscale'">
+                    <div class="card-content">
+                        <div class="card-info">
+                            <div class="card-title">${item.title}</div>
+                            <div class="card-author">👤 ${author}</div>
+                        </div>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
