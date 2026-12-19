@@ -1,0 +1,1 @@
+{"module":"Chat","title":"消息模块管理接口 Chat ","functions":[{"name":"SendSystemMsg","desc":"发送系统消息","params":[["content","string","消息",""],["playerID","number","玩家ID 0表示发给所有玩家",""]],"returns":[["ret","boolean","成功(true)"]],"example":"    local result = Chat:SendSystemMsg(message, playerId)"}]}

@@ -1,0 +1,1 @@
+{"module":"Mod","title":"资源模块管理接口 Mod ","functions":[{"name":"GetCfgIdByAssetId","desc":"通过资源id获取defid","params":[["assetId","string","资源id",""]],"returns":[["cfgId","number","defid"]],"example":"        local result = Mod:GetCfgIdByAssetId(\"r2_7485931052202679286_22924\")"}]}
