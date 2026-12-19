@@ -1,0 +1,39 @@
+{
+    "retcode":0,
+    "message":"OK",
+    "enums": {
+        "1": "enums.json"
+    },
+    "events": {
+        "1": "object.json",
+        "2": "trigger.json"
+    },
+    "1": "manifest.json",
+    "modules": {
+        "1": "actor.json",
+        "2": "area.json",
+        "3": "array.json",
+        "4": "backpack.json",
+        "5": "block.json",
+        "6": "buff.json",
+        "7": "chat.json",
+        "8": "customui.json",
+        "9": "data.json",
+        "10": "displayboard.json",
+        "11": "gameobject.json",
+        "12": "graphics.json",
+        "13": "item.json",
+        "14": "map.json",
+        "15": "mod.json",
+        "16": "monster.json",
+        "17": "player.json",
+        "18": "table.json",
+        "19": "timeline.json",
+        "20": "timer.json",
+        "21": "world.json",
+        "22": "worldcontainer.json"
+    },
+    "runtime": {
+        "1": "runtime.json"
+    }
+}
