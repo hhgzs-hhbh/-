@@ -1,0 +1,57 @@
+{
+  "email": "hanhanbuhan20251116@outlook.com",
+  "contacts": [
+    { "label": "官方 QQ", "value": "3765549469" },
+    { "label": "官方群聊", "value": "1067497475" }
+  ],
+  "sites": [
+    {
+      "id": "hanmengyou",
+      "name": "憨梦游",
+      "badge": "App · 即将上线",
+      "desc": "迷你世界玩家聚集地，包含了许多创作功能~",
+      "href": "https://hhgzs-hhbh.github.io/-/wiki/",
+      "cta": "查看官网",
+      "icon": "star",
+      "accent": "#FF7A2F",
+      "tint": "#FFF0E2",
+      "deep": "#C24E0A"
+    },
+    {
+      "id": "chuangzaobeibao",
+      "name": "创造背包重置版",
+      "badge": "网页版 · 已上线",
+      "desc": "创造背包从来不是属于一个人的!",
+      "href": "https://hhgzs-hhbh.github.io/-/czbb/",
+      "cta": "前往官网",
+      "icon": "backpack",
+      "accent": "#2FB765",
+      "tint": "#E6F7EC",
+      "deep": "#1B8A46"
+    },
+    {
+      "id": "moku",
+      "name": "模组专区",
+      "badge": "模组资源 · 即将上线",
+      "desc": "汇集各类模组资源，让你的生存更加丰富!",
+      "href": "",
+      "cta": "即将上线",
+      "icon": "mods",
+      "accent": "#3F9CFF",
+      "tint": "#E8F3FF",
+      "deep": "#1565C0"
+    },
+    {
+      "id": "wupingid",
+      "name": "迷你世界物品ID",
+      "badge": "已开源",
+      "desc": "迷你世界道具库已开源，代码与数据都能自由查看。",
+      "href": "https://hhgzs-hhbh.github.io/-/wiki/dj/",
+      "cta": "前往官网",
+      "icon": "tag",
+      "accent": "#7B6BFF",
+      "tint": "#EEEBFF",
+      "deep": "#4A3AE0"
+    }
+  ]
+}
