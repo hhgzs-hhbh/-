@@ -1,4 +1,4 @@
-import { $, state, fmt, escapeHtml, UPDATE_PREVIEW_COUNT, UPDATE_OTHER_VERSIONS } from './common.js?v=20261231a';
+import { $, state, fmt, escapeHtml, UPDATE_PREVIEW_COUNT, UPDATE_OTHER_VERSIONS } from './common.js?v=20261231g';
 function updateHomeStats() {
   if (!$('statItems')) return;
   const map = [

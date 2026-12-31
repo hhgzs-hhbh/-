@@ -1,5 +1,5 @@
-import { $, state, escapeHtml, fmt, chipHtml, observeSentinel, showToast } from './common.js?v=20261231a';
-import { itemCardHtml, openItemModal } from './cards.js?v=20261231a';
+import { $, state, escapeHtml, fmt, chipHtml, observeSentinel, showToast } from './common.js?v=20261231g';
+import { itemCardHtml, openItemModal } from './cards.js?v=20261231g';
 const BATCH_ITEMS = 90;
 const ITEMS_PAGE = {
   initialized: false,

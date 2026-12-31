@@ -1,5 +1,5 @@
-import { $, state, escapeHtml, fmt, chipHtml, observeSentinel, showToast, BUFF_CAT_META } from './common.js?v=20261231a';
-import { buffCardHtml, openBuffModal } from './cards.js?v=20261231a';
+import { $, state, escapeHtml, fmt, chipHtml, observeSentinel, showToast, BUFF_CAT_META } from './common.js?v=20261231g';
+import { buffCardHtml, openBuffModal } from './cards.js?v=20261231g';
 const BATCH_BUFFS = 60;
 const BUFFS_PAGE = {
   initialized: false,

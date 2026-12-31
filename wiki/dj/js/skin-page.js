@@ -1,5 +1,5 @@
-import { $, state, fmt, escapeHtml, chipHtml, showToast } from './common.js?v=20261231a';
-import { skinCardHtml, openSkinModal } from './cards.js?v=20261231a';
+import { $, state, fmt, escapeHtml, chipHtml, showToast } from './common.js?v=20261231g';
+import { skinCardHtml, openSkinModal } from './cards.js?v=20261231g';
 const SKIN_STATE = {
   initialized: false,
   filter: 'all',

@@ -1,7 +1,7 @@
-import { $, state, escapeHtml, fmt } from './common.js?v=20261231a';
+import { $, state, escapeHtml, fmt } from './common.js?v=20261231g';
 import {
   itemCardHtml, buffCardHtml, blockCardHtml, mobCardHtml, particleCardHtml, soundCardHtml, talkCardHtml, skinCardHtml
-} from './cards.js?v=20261231a';
+} from './cards.js?v=20261231g';
 function rankSearch(list, query) {
   const q = query.toLowerCase();
   const matched = [];

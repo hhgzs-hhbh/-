@@ -2,8 +2,8 @@ import {
   $, state, escapeHtml, parseRichText, infoItem, fmtDuration, fmtProb,
   copyText, showToast,
   QUALITY_META, BUFF_CAT_META, CLEAR_LABELS, PRIORITY_LABELS
-} from './common.js?v=20261231a';
-import { ensureItemExtras } from './data.js?v=20261231a';
+} from './common.js?v=20261231g';
+import { ensureItemExtras } from './data.js?v=20261231g';
 const modalOverlay = $('modalOverlay');
 const modalContent = $('modalContent');
 const modalBody = $('modalBody');

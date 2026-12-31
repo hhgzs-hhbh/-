@@ -5,7 +5,7 @@ import {
   MOB_TYPE_LABELS, MOB_ATK_TYPE,
   PARTICLE_TYPE_LABELS, PARTICLE_FX_TYPE, PARTICLE_PLAY_MODE, PARTICLE_PLAY_MODE_SHORT,
   SOUND_TYPE_LABELS, SKIN_TAG_LABELS
-} from './common.js?v=20261231a';
+} from './common.js?v=20261231g';
 function itemTypeLabel(raw) {
   if (raw === '') return '未分类';
   const num = Number(raw);
@@ -499,14 +499,14 @@ function parseMaterials(text) {
   state.materialFolders = root.children;
 }
 const DATASET_FILES = {
-  items: 'csv/itemdef.csv',
-  buffs: 'csv/buffdef.csv',
-  blocks: 'csv/blockdef.csv',
-  mobs: 'csv/monster.csv',
-  particles: 'csv/particles.csv',
-  sounds: 'csv/sound.csv',
-  talk: 'csv/bubblechatstr.csv',
-  skins: 'csv/roleskin.csv',
+  items: 'csv/itemdef.txt',
+  buffs: 'csv/buffdef.txt',
+  blocks: 'csv/blockdef.txt',
+  mobs: 'csv/monster.txt',
+  particles: 'csv/particles.txt',
+  sounds: 'csv/sound.txt',
+  talk: 'csv/bubblechatstr.txt',
+  skins: 'csv/roleskin.txt',
   skinPng: 'https://hhgzs-hhbh.github.io/-/api/skin/png.json',
   materialList: 'https://hhgzs-hhbh.github.io/-/wiki/png/list.json'
 };
@@ -614,7 +614,7 @@ let extrasPromise = null;
 export function ensureItemExtras() {
   if (state.extrasLoaded) return Promise.resolve();
   if (extrasPromise) return extrasPromise;
-  const files = ['csv/tooldef.csv', 'csv/gundef.csv', 'csv/crafting.csv'];
+  const files = ['csv/tooldef.txt', 'csv/gundef.txt', 'csv/crafting.txt'];
   const parsers = [parseTools, parseGuns, parseRecipes];
   extrasPromise = Promise.allSettled(files.map(function (f) { return fetchText(f); }))
     .then(function (results) {

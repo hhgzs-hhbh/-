@@ -1,5 +1,5 @@
-import { $, state, fmt, escapeHtml, chipHtml, observeSentinel } from './common.js?v=20261231a';
-import { talkCardHtml } from './cards.js?v=20261231a';
+import { $, state, fmt, escapeHtml, chipHtml, observeSentinel } from './common.js?v=20261231g';
+import { talkCardHtml } from './cards.js?v=20261231g';
 const TALK_STATE = {
   initialized: false,
   filter: 'all',

@@ -1,8 +1,8 @@
 import {
   $, state, escapeHtml, showToast, observeSentinel
-} from './common.js?v=20261231a';
-import { openModal } from './cards.js?v=20261231a';
-import { buildStoreZip } from './zip.js?v=20261231a';
+} from './common.js?v=20261231g';
+import { openModal } from './cards.js?v=20261231g';
+import { buildStoreZip } from './zip.js?v=20261231g';
 const FILE_BATCH = 60;
 const M = {
   initialized: false,

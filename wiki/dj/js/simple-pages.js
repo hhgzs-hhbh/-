@@ -1,7 +1,7 @@
-import { $, state, escapeHtml, fmt, chipHtml, observeSentinel, showToast } from './common.js?v=20261231a';
+import { $, state, escapeHtml, fmt, chipHtml, observeSentinel, showToast } from './common.js?v=20261231g';
 import {
   blockCardHtml, mobCardHtml, particleCardHtml, soundCardHtml, openSimpleModal
-} from './cards.js?v=20261231a';
+} from './cards.js?v=20261231g';
 const SIMPLE_LIBS = {
   blocks: {
     dataKey: 'blocks', byIdKey: 'blockById', catsKey: 'blockCats',

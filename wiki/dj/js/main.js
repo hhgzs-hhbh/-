@@ -1,14 +1,14 @@
-import { PAGE, $, state, showToast } from './common.js?v=20261231a';
-import { loadData } from './data.js?v=20261231a';
-import { handleGridClick, bindModalEvents, openItemModal } from './cards.js?v=20261231a';
-import { initHomePage } from './home-page.js?v=20261231a';
-import { initItemsView } from './item-page.js?v=20261231a';
-import { initBuffsView } from './buff-page.js?v=20261231a';
-import { initSimpleLib } from './simple-pages.js?v=20261231a';
-import { initTalkView } from './talk-page.js?v=20261231a';
-import { initSkinsView } from './skin-page.js?v=20261231a';
-import { initSearchView, renderSearch } from './search-page.js?v=20261231a';
-import { initMaterialsView } from './material-page.js?v=20261231a';
+import { PAGE, $, state, showToast } from './common.js?v=20261231g';
+import { loadData } from './data.js?v=20261231g';
+import { handleGridClick, bindModalEvents, openItemModal } from './cards.js?v=20261231g';
+import { initHomePage } from './home-page.js?v=20261231g';
+import { initItemsView } from './item-page.js?v=20261231g';
+import { initBuffsView } from './buff-page.js?v=20261231g';
+import { initSimpleLib } from './simple-pages.js?v=20261231g';
+import { initTalkView } from './talk-page.js?v=20261231g';
+import { initSkinsView } from './skin-page.js?v=20261231g';
+import { initSearchView, renderSearch } from './search-page.js?v=20261231g';
+import { initMaterialsView } from './material-page.js?v=20261231g';
 const PAGE_SCOPE = {
   items: 'items', buffs: 'buffs', blocks: 'blocks', mobs: 'mobs',
   particles: 'particles', sounds: 'sounds', talk: 'talk', skins: 'skins'
