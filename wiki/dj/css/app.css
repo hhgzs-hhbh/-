@@ -1,0 +1,39 @@
+/* ==================== App 内嵌版首页（index1.html）：去掉顶栏、页脚与卡片外框 ==================== */
+body.page-app { display: block; padding: 0; background: var(--bg); }
+.page-app .wiki-header,
+.page-app .site-footer { display: none; }
+.page-app .wiki-main { max-width: none; padding: 0; }
+.page-app .view {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.9rem 0.95rem 1.4rem;
+  padding-bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 750px) {
+  .page-app .view { padding: 0.8rem 0.9rem 1.4rem; padding-bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* App 版：顶部只留搜索框（去掉大标题区） */
+.page-app .app-search { padding: 0.1rem 0 0.95rem; }
+.page-app .app-search .hero-search { margin: 0 auto; max-width: none; }
+.page-app .app-search .hero-search input { box-shadow: none; }
+
+/* App 版：公告区（内容后续补充） */
+.app-notice {
+  background: linear-gradient(135deg, #fff7ec, #ffffff);
+  border: 1.5px solid #f3d9b8;
+  border-radius: 20px;
+  padding: 0.95rem 1rem;
+  box-shadow: 0 8px 20px rgba(217, 119, 27, 0.06);
+}
+.notice-empty {
+  text-align: center;
+  color: var(--subtext);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  padding: 0.5rem 0;
+}
